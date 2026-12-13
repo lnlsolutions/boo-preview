@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Build a Boo | Dating, specified.</title>
+<meta name="description" content="Build a Boo is a members-only dating app where you specify exactly what you are drawn to, then meet real people ranked by how closely they match. Looks, personality and relationship goals, weighted the way you decide." />
+<meta name="theme-color" content="#0B0B0C" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0B0C; --ink-2:#131316; --ink-3:#1C1C21;
+  --ivory:#F5F0E8; --ivory-2:#E7DFD2; --ivory-3:#C9C0B2;
+  --bronze:#B08D57; --bronze-lt:#D9BE8D; --clay:#8B6A5A;
+  --muted:#8A8681; --line:rgba(245,240,232,.12); --line-2:rgba(245,240,232,.07);
+  --ok:#7E9B7A; --no:#9B7A7A;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans); background:#070708; color:var(--ivory);
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background-image:radial-gradient(1200px 700px at 50% -10%, #1a1a20 0%, #070708 60%);
+  padding:24px; overflow-x:hidden;
+}
+/* phone shell */
+.shell{
+  position:relative; width:390px; height:844px; border-radius:46px; overflow:hidden;
+  background:var(--ink); box-shadow:0 50px 120px rgba(0,0,0,.75), 0 0 0 1px rgba(245,240,232,.08), 0 0 0 10px #0d0d0f;
+  display:flex; flex-direction:column;
+}
+.shell::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:46px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:112px;height:28px;background:#000;border-radius:20px;z-index:60}
+.statusbar{height:48px;flex:0 0 48px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 6px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ivory);z-index:55}
+.statusbar .r{display:flex;gap:6px;align-items:center;opacity:.9}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:10px}
+.bars i{width:3px;background:currentColor;border-radius:1px;display:block}
+.bars i:nth-child(1){height:4px}.bars i:nth-child(2){height:6px}.bars i:nth-child(3){height:8px}.bars i:nth-child(4){height:10px}
+.batt{width:22px;height:11px;border:1px solid currentColor;border-radius:3px;position:relative;opacity:.85}
+.batt::before{content:'';position:absolute;inset:1.5px;background:currentColor;border-radius:1px;width:70%}
+.batt::after{content:'';position:absolute;right:-3px;top:3px;width:2px;height:5px;background:currentColor;border-radius:0 1px 1px 0}
+/* app viewport */
+.app{position:relative;flex:1;overflow:hidden;display:flex;flex-direction:column}
+.screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;
+  transform:translateY(10px) scale(.995);transition:opacity .32s ease, transform .32s ease;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{opacity:1;pointer-events:auto;transform:none;z-index:2}
+.pad{padding:0 22px}
+/* type */
+.kicker{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+.display{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1.02}
+h1.display{font-size:44px;margin:14px 0 0}
+h2.display{font-size:30px;margin:0 0 8px}
+h3.display{font-size:21px;margin:0 0 6px;letter-spacing:-.015em}
+.sub{font-size:14.5px;line-height:1.6;color:var(--ivory-3);margin:14px 0 0;font-weight:400}
+.micro{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hair{height:1px;background:var(--line-2);margin:18px 0}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:17px;border-radius:999px;border:1px solid transparent;font:600 15px var(--sans);letter-spacing:.01em;cursor:pointer;transition:transform .15s ease, background .2s ease, border-color .2s ease}
+.btn:active{transform:scale(.985)}
+.btn-gold{background:linear-gradient(180deg,var(--bronze-lt),var(--bronze));color:#1A1206;box-shadow:0 10px 26px rgba(176,141,87,.22)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ivory)}
+.btn-ghost:hover{border-color:rgba(245,240,232,.28)}
+.btn-quiet{background:rgba(245,240,232,.06);color:var(--ivory);border-color:transparent}
+.btn-sm{padding:12px 18px;font-size:13.5px;width:auto}
+/* welcome */
+#welcome{padding:0}
+.welcome-art{position:relative;height:392px;overflow:hidden}
+.welcome-art img{width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:saturate(.88) contrast(1.02)}
+.welcome-art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.15) 0%,rgba(11,11,12,.55) 55%,var(--ink) 100%)}
+.brandmark{position:absolute;top:22px;left:0;right:0;text-align:center;z-index:3}
+.brandmark .word{font-family:var(--serif);font-size:15px;letter-spacing:.42em;text-transform:uppercase;color:var(--ivory);font-weight:500}
+.welcome-body{padding:26px 26px 30px;margin-top:-58px;position:relative;z-index:4}
+.welcome-body h1{font-size:42px;line-height:1.03}
+.welcome-body .sub{max-width:300px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pill{font-size:11.5px;letter-spacing:.04em;padding:8px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ivory-2);background:rgba(245,240,232,.04)}
+.welcome-cta{margin-top:26px;display:flex;flex-direction:column;gap:11px}
+.foot-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:16px;line-height:1.5}
+/* header */
+.apphead{display:flex;align-items:center;justify-content:space-between;padding:8px 22px 14px}
+.apphead .word{font-family:var(--serif);font-size:12.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--ivory-2)}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ivory-2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+/* builder */
+.progress{display:flex;gap:5px;padding:0 22px 16px}
+.progress i{flex:1;height:2px;background:rgba(245,240,232,.14);border-radius:2px}
+.progress i.on{background:var(--bronze)}
+.seg{display:flex;padding:4px;border-radius:12px;background:rgba(245,240,232,.06);border:1px solid var(--line-2);margin:16px 0 4px}
+.seg button{flex:1;padding:10px;border:0;border-radius:9px;background:transparent;color:var(--ivory-3);font:600 12.5px var(--sans);cursor:pointer;transition:.2s}
+.seg button.on{background:rgba(245,240,232,.1);color:var(--ivory)}
+.block{border:1px solid var(--line-2);border-radius:16px;padding:16px;margin-top:12px;background:rgba(245,240,232,.022)}
+.block-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.block-top .label{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ivory)}
+.weight{display:flex;gap:3px;background:rgba(245,240,232,.06);border-radius:8px;padding:2px}
+.weight button{border:0;background:transparent;color:var(--muted);font:600 9.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:6px;cursor:pointer}
+.weight button.on{background:rgba(176,141,87,.9);color:#1A1206}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ivory-2);border-radius:999px;padding:9px 13px;font:500 12.5px var(--sans);cursor:pointer;transition:.16s}
+.chip.on{background:var(--ivory);color:#141414;border-color:var(--ivory)}
+.range{display:flex;align-items:center;gap:12px;margin-top:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:2px;background:rgba(245,240,232,.18);border-radius:2px;flex:1;outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--bronze-lt);border:2px solid var(--ink);box-shadow:0 0 0 1px rgba(176,141,87,.6);cursor:pointer}
+.range .val{font-family:var(--serif);font-size:16px;min-width:56px;text-align:right;color:var(--ivory)}
+/* sticky footer action */
+.screenfoot{position:sticky;bottom:0;padding:14px 22px 20px;background:linear-gradient(180deg,rgba(11,11,12,0),rgba(11,11,12,.92) 32%,var(--ink) 70%);margin-top:auto}
+/* discover */
+.stack{position:relative;padding:0 18px;flex:1;min-height:0}
+.card{position:absolute;inset:0 18px;border-radius:26px;overflow:hidden;background:var(--ink-2);box-shadow:0 30px 70px rgba(0,0,0,.6);transition:transform .38s cubic-bezier(.2,.8,.2,1), opacity .38s ease}
+.card img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.card .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,.72) 78%,rgba(0,0,0,.92) 100%)}
+.card-body{position:absolute;left:0;right:0;bottom:0;padding:20px 20px 22px}
+.card-name{font-family:var(--serif);font-size:29px;letter-spacing:-.02em;line-height:1.05}
+.card-name span{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--ivory-3);margin-left:7px;letter-spacing:0}
+.card-meta{font-size:12.5px;color:var(--ivory-2);margin-top:5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.verified{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#DCEAD6;background:rgba(126,155,122,.22);border:1px solid rgba(126,155,122,.4);padding:3px 7px;border-radius:999px;font-weight:600}
+.score{position:absolute;top:16px;right:16px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(11,11,12,.55);backdrop-filter:blur(10px);border:1px solid rgba(217,190,141,.5)}
+.score b{font-family:var(--serif);font-size:19px;color:var(--bronze-lt);line-height:1}
+.score small{display:block;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-3);text-align:center;margin-top:1px}
+.matchbars{margin-top:12px;display:grid;gap:6px}
+.mbar{display:grid;grid-template-columns:64px 1fr 26px;align-items:center;gap:8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory-3)}
+.mbar .track{height:3px;border-radius:3px;background:rgba(245,240,232,.16);overflow:hidden}
+.mbar .track i{display:block;height:100%;background:linear-gradient(90deg,var(--bronze),var(--bronze-lt));border-radius:3px;transition:width .5s ease}
+.mbar b{font-family:var(--sans);font-size:10.5px;color:var(--ivory-2);text-align:right;letter-spacing:0}
+.card-actions{display:flex;justify-content:center;gap:14px;padding:18px 0 8px}
+.act{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:rgba(245,240,232,.05);color:var(--ivory);display:grid;place-items:center;font-size:19px;cursor:pointer;transition:.18s}
+.act:hover{border-color:rgba(245,240,232,.3);transform:translateY(-2px)}
+.act.pass{color:#C7A6A6}.act.like{background:linear-gradient(180deg,var(--bronze-lt),var(--bronze));color:#1A1206;border-color:transparent;width:66px;height:66px;font-size:22px}
+.act.save{color:#C7C7A6}
+/* lists */
+.row{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line-2);cursor:pointer}
+.row:last-child{border-bottom:0}
+.av{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:0 0 54px;border:1px solid rgba(245,240,232,.16)}
+.row-main{flex:1;min-width:0}
+.row-main .n{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:7px}
+.row-main .m{font-size:12.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-side{text-align:right;font-size:11px;color:var(--muted);flex:0 0 auto}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--bronze);display:inline-block}
+/* lab */
+.labcard{border:1px solid var(--line);border-radius:20px;padding:20px;background:linear-gradient(180deg,rgba(176,141,87,.10),rgba(245,240,232,.02));margin-top:14px}
+.labline{font-family:var(--serif);font-size:20px;line-height:1.4;letter-spacing:-.01em;color:var(--ivory);margin:10px 0 0}
+.dots{display:flex;gap:6px;margin-top:16px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(245,240,232,.2)}
+.dots i.on{background:var(--bronze)}
+/* me */
+.me-card{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--ink-2);margin-top:6px}
+.me-top{display:flex;gap:14px;padding:16px;align-items:center}
+.me-top img{width:74px;height:74px;border-radius:16px;object-fit:cover}
+.slider-row{margin-top:14px}
+.slider-row .t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ivory-2);margin-bottom:7px}
+.slider-row .t b{font-family:var(--serif);color:var(--bronze-lt);font-size:14px}
+/* tabs */
+.tabs{flex:0 0 auto;display:flex;justify-content:space-around;align-items:center;padding:10px 8px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);background:rgba(11,11,12,.92);backdrop-filter:blur(18px)}
+.tab{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;font:600 9.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:6px 8px;transition:.18s}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5}
+.tab.on{color:var(--ivory)}
+.tab.on svg{stroke:var(--bronze-lt)}
+/* toast */
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,14px);background:rgba(245,240,232,.96);color:#141414;font:600 12.5px var(--sans);padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.28s;z-index:80;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:440px){
+  body{padding:0;display:block;background:var(--ink)}
+  .shell{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+  .shell::after{border-radius:0}
+  .notch{display:none}
+  .statusbar{height:calc(30px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+}
+</style>
+</head>
+<body>
+<div class="shell" id="shell">
+  <div class="notch"></div>
+  <div class="statusbar"><span>9:41</span><span class="r"><span class="bars"><i></i><i></i><i></i><i></i></span><span style="font-size:10.5px;letter-spacing:.06em">5G</span><span class="batt"></span></span></div>
+
+  <div class="app">
+
+    <!-- 1. WELCOME -->
+    <section class="screen on" id="s-welcome">
+      <div class="welcome-art">
+        <div class="brandmark"><span class="word">Build a Boo</span></div>
+        <img src="assets/portrait-1.jpg" alt="Member portrait" />
+      </div>
+      <div class="welcome-body">
+        <div class="kicker">Members only</div>
+        <h1 class="display">Dating,<br/>specified.</h1>
+        <p class="sub">You describe exactly what you are drawn to. We rank real members by how closely they match, then show you why. No guessing, no endless swiping through people who were never your type.</p>
+        <div class="pill-row">
+          <span class="pill">Looks 60%</span>
+          <span class="pill">Personality 25%</span>
+          <span class="pill">Goals 15%</span>
+        </div>
+        <div class="welcome-cta">
+          <button class="btn btn-gold" onclick="go('s-builder')">Build your type</button>
+          <button class="btn btn-ghost" onclick="go('s-discover')">I am already a member</button>
+        </div>
+        <p class="foot-note">Every photo is checked against the member's own built self.<br/>Verified members only.</p>
+      </div>
+    </section>
+
+    <!-- 2. BUILDER -->
+    <section class="screen" id="s-builder">
+      <div class="apphead">
+        <button class="icon-btn" onclick="go('s-welcome')" aria-label="Back">&#8249;</button>
+        <span class="word">Your type</span>
+        <button class="icon-btn" onclick="toast('Saved to your type')" aria-label="Save">&#10003;</button>
+      </div>
+      <div class="progress"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="pad">
+        <div class="kicker">Step 2 of 5</div>
+        <h2 class="display" style="margin-top:10px">Who are you drawn to?</h2>
+        <p class="sub" style="margin-top:8px">Mark anything as must have, nice to have, or not important. Must haves filter people out entirely.</p>
+
+        <div class="seg" id="segGender">
+          <button class="on" onclick="seg(this)">Women</button>
+          <button onclick="seg(this)">Men</button>
+          <button onclick="seg(this)">Everyone</button>
+        </div>
+
+        <div class="block">
+          <div class="block-top"><span class="label">Height</span>
+            <div class="weight" data-w="height"><button class="on" onclick="w(this)">Must</button><button onclick="w(this)">Nice</button><button onclick="w(this)">Any</button></div>
+          </div>
+          <div class="range">
+            <input type="range" min="58" max="78" value="65" id="hRange" oninput="hOut()" />
+            <span class="val" id="hVal">5'5"</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-top"><span class="label">Build</span>
+            <div class="weight"><button class="on" onclick="w(this)">Must</button><button onclick="w(this)">Nice</button><button onclick="w(this)">Any</button></div>
+          </div>
+          <div class="chips" data-single>
+            <button class="chip" onclick="pick(this)">Slender</button>
+            <button class="chip on" onclick="pick(this)">Athletic</button>
+            <button class="chip" onclick="pick(this)">Curvy</button>
+            <button class="chip" onclick="pick(this)">Average</button>
+            <button class="chip" onclick="pick(this)">Solid</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-top"><span class="label">Face and features</span>
+            <div class="weight"><button onclick="w(this)">Must</button><button class="on" onclick="w(this)">Nice</button><button onclick="w(this)">Any</button></div>
+          </div>
+          <div class="chips">
+            <button class="chip on" onclick="pick(this)">Defined jawline</button>
+            <button class="chip" onclick="pick(this)">Soft features</button>
+            <button class="chip on" onclick="pick(this)">High cheekbones</button>
+            <button class="chip" onclick="pick(this)">Deep set eyes</button>
+            <button class="chip" onclick="pick(this)">Full lips</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-top"><span class="label">Style</span>
+            <div class="weight"><button onclick="w(this)">Must</button><button onclick="w(this)">Nice</button><button class="on" onclick="w(this)">Any</button></div>
+          </div>
+          <div class="chips">
+            <button class="chip on" onclick="pick(this)">Tailored</button>
+            <button class="chip" onclick="pick(this)">Minimal</button>
+            <button class="chip on" onclick="pick(this)">Elevated casual</button>
+            <button class="chip" onclick="pick(this)">Sport</button>
+          </div>
+        </div>
+      </div>
+      <div class="screenfoot">
+        <button class="btn btn-gold" onclick="go('s-builder2')">Continue to personality</button>
+      </div>
+    </section>
+
+    <!-- 3. BUILDER STEP 2 -->
+    <section class="screen" id="s-builder2">
+      <div class="apphead">
+        <button class="icon-btn" onclick="go('s-builder')" aria-label="Back">&#8249;</button>
+        <span class="word">Your type</span>
+        <button class="icon-btn" onclick="toast('Saved to your type')" aria-label="Save">&#10003;</button>
+      </div>
+      <div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="pad">
+        <div class="kicker">Step 4 of 5</div>
+        <h2 class="display" style="margin-top:10px">What has to be true?</h2>
+        <p class="sub" style="margin-top:8px">Dealbreakers hide people no matter how good the match. Preferences only nudge the ranking.</p>
+
+        <div class="block">
+          <div class="block-top"><span class="label">Children</span>
+            <div class="weight"><button class="on" onclick="w(this)">Deal</button><button onclick="w(this)">Prefer</button><button onclick="w(this)">Any</button></div>
+          </div>
+          <div class="chips" data-single>
+            <button class="chip" onclick="pick(this)">Has kids, wants more</button>
+            <button class="chip on" onclick="pick(this)">Has kids, done</button>
+            <button class="chip" onclick="pick(this)">No kids, wants them</button>
+            <button class="chip" onclick="pick(this)">No kids, open</button>
+            <button class="chip" onclick="pick(this)">No kids, none</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-top"><span class="label">Faith</span>
+            <div class="weight"><button onclick="w(this)">Deal</button><button class="on" onclick="w(this)">Prefer</button><button onclick="w(this)">Any</button></div>
+          </div>
+          <div class="chips">
+            <button class="chip" onclick="pick(this)">Christian</button>
+            <button class="chip" onclick="pick(this)">Catholic</button>
+            <button class="chip" onclick="pick(this)">Jewish</button>
+            <button class="chip" onclick="pick(this)">Muslim</button>
+            <button class="chip on" onclick="pick(this)">Spiritual</button>
+            <button class="chip" onclick="pick(this)">Prefer not to say</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-top"><span class="label">Distance</span>
+            <div class="weight"><button class="on" onclick="w(this)">Deal</button><button onclick="w(this)">Prefer</button><button onclick="w(this)">Any</button></div>
+          </div>
+          <div class="chips" data-single>
+            <button class="chip" onclick="pick(this)">Same city only</button>
+            <button class="chip on" onclick="pick(this)">Within 25 miles</button>
+            <button class="chip" onclick="pick(this)">Open to long distance</button>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-top"><span class="label">Drinking</span>
+            <div class="weight"><button onclick="w(this)">Deal</button><button onclick="w(this)">Prefer</button><button class="on" onclick="w(this)">Any</button></div>
+          </div>
+          <div class="chips" data-single>
+            <button class="chip" onclick="pick(this)">Never</button>
+            <button class="chip on" onclick="pick(this)">Socially</button>
+            <button class="chip" onclick="pick(this)">Often</button>
+          </div>
+        </div>
+      </div>
+      <div class="screenfoot">
+        <button class="btn btn-gold" onclick="go('s-discover'); toast('Your type is live. 41 members match.')">See who matches</button>
+      </div>
+    </section>
+
+    <!-- 4. DISCOVER -->
+    <section class="screen" id="s-discover">
+      <div class="apphead">
+        <span class="word">Discover</span>
+        <button class="icon-btn" onclick="go('s-builder')" aria-label="Edit type">&#9776;</button>
+      </div>
+      <div class="stack" id="stack"></div>
+      <div class="card-actions">
+        <button class="act pass" onclick="swipe('pass')" aria-label="Pass">&#10005;</button>
+        <button class="act save" onclick="swipe('save')" aria-label="Save">&#9737;</button>
+        <button class="act like" onclick="swipe('like')" aria-label="Connect">&#10003;</button>
+      </div>
+    </section>
+
+    <!-- 5. MATCH DETAIL -->
+    <section class="screen" id="s-match">
+      <div class="apphead">
+        <button class="icon-btn" onclick="go('s-discover')" aria-label="Back">&#8249;</button>
+        <span class="word">Why you matched</span>
+        <button class="icon-btn" onclick="toast('Saved')" aria-label="Save">&#9737;</button>
+      </div>
+      <div class="pad" id="matchDetail"></div>
+      <div class="screenfoot">
+        <button class="btn btn-gold" onclick="go('s-lab')">Start a Chemistry date</button>
+      </div>
+    </section>
+
+    <!-- 6. CHEMISTRY LAB -->
+    <section class="screen" id="s-lab">
+      <div class="apphead">
+        <button class="icon-btn" onclick="go('s-discover')" aria-label="Back">&#8249;</button>
+        <span class="word">Chemistry Lab</span>
+        <button class="icon-btn" onclick="go('s-me')" aria-label="Profile">&#9679;</button>
+      </div>
+      <div class="pad">
+        <div class="kicker">Date 1 of 3</div>
+        <h2 class="display" style="margin-top:10px">Three quick dates,<br/>before you meet.</h2>
+        <p class="sub" style="margin-top:8px">Read the line out loud, answer in your own words, and tell us how it felt. Your answers train who we put in front of you.</p>
+
+        <div class="labcard">
+          <div class="micro" id="labWho">With Elena, 33</div>
+          <p class="labline" id="labLine">"You have one free Saturday and no obligations. What does the day actually look like?"</p>
+          <div class="dots" id="labDots"><i class="on"></i><i></i><i></i></div>
+        </div>
+
+        <div class="block">
+          <div class="block-top"><span class="label">How did that feel?</span></div>
+          <div class="chips">
+            <button class="chip" onclick="labRate('Felt easy')">Felt easy</button>
+            <button class="chip" onclick="labRate('Interesting')">Interesting</button>
+            <button class="chip" onclick="labRate('Not quite')">Not quite</button>
+          </div>
+        </div>
+      </div>
+      <div class="screenfoot">
+        <button class="btn btn-ghost" onclick="labNext()">Next line</button>
+      </div>
+    </section>
+
+    <!-- 7. MATCHES -->
+    <section class="screen" id="s-matches">
+      <div class="apphead">
+        <span class="word">Matches</span>
+        <button class="icon-btn" onclick="toast('Filters')" aria-label="Filters">&#9906;</button>
+      </div>
+      <div class="pad">
+        <div class="micro" style="margin-bottom:8px">New this week</div>
+        <div id="matchList"></div>
+        <div class="hair"></div>
+        <div class="micro" style="margin-bottom:8px">Waiting on you</div>
+        <div id="waitList"></div>
+      </div>
+    </section>
+
+    <!-- 8. ME -->
+    <section class="screen" id="s-me">
+      <div class="apphead">
+        <span class="word">Me</span>
+        <button class="icon-btn" onclick="toast('Settings')" aria-label="Settings">&#9881;</button>
+      </div>
+      <div class="pad">
+        <div class="me-card">
+          <div class="me-top">
+            <img src="assets/portrait-4.jpg" alt="Your built self" />
+            <div>
+              <div style="font-family:var(--serif);font-size:22px;letter-spacing:-.02em">Your built self</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:4px">Verified · Phoenix</div>
+              <span class="verified" style="margin-top:8px">&#10003; Photo verified</span>
+            </div>
+          </div>
+          <div style="padding:0 16px 16px">
+            <div class="slider-row">
+              <div class="t"><span>Looks</span><b id="pLooks">60%</b></div>
+              <input type="range" min="0" max="100" value="60" oninput="weights('looks',this.value)" />
+            </div>
+            <div class="slider-row">
+              <div class="t"><span>Personality</span><b id="pPers">25%</b></div>
+              <input type="range" min="0" max="100" value="25" oninput="weights('pers',this.value)" />
+            </div>
+            <div class="slider-row">
+              <div class="t"><span>Relationship goals</span><b id="pGoals">15%</b></div>
+              <input type="range" min="0" max="100" value="15" oninput="weights('goals',this.value)" />
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin:12px 0 0;line-height:1.5">These weights decide your ranking. Change them and Discover reorders immediately.</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-top"><span class="label">Your dealbreakers</span><span class="micro">3 active</span></div>
+          <div class="chips">
+            <span class="pill">Has kids, done</span>
+            <span class="pill">Within 25 miles</span>
+            <span class="pill">Non smoker</span>
+          </div>
+        </div>
+
+        <button class="btn btn-quiet" style="margin-top:14px" onclick="go('s-builder')">Rebuild your type</button>
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="tabs">
+    <button class="tab on" data-tab="s-discover" onclick="go('s-discover',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>Discover</button>
+    <button class="tab" data-tab="s-matches" onclick="go('s-matches',this)">
+      <svg viewBox="0 0 24 24"><path d="M20.8 8.6a4.6 4.6 0 0 0-7.8-2.4L12 7.2l-1-1a4.6 4.6 0 1 0-6.5 6.5L12 21l7.5-8.3a4.6 4.6 0 0 0 1.3-4.1z"/></svg>Matches</button>
+    <button class="tab" data-tab="s-lab" onclick="go('s-lab',this)">
+      <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg>Lab</button>
+    <button class="tab" data-tab="s-match" onclick="go('s-match',this)">
+      <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19v-4"/></svg>Why</button>
+    <button class="tab" data-tab="s-me" onclick="go('s-me',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Me</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* ---------- navigation ---------- */
+function go(id, btn){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); });
+  document.querySelectorAll('.tab').forEach(function(t){
+    var on = t.dataset.tab===id;
+    if(btn) t.classList.toggle('on', t===btn); else t.classList.toggle('on', on);
+  });
+  var sc=document.getElementById(id); if(sc) sc.scrollTop=0;
+}
+function toast(msg){
+  var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(window._tt); window._tt=setTimeout(function(){ t.classList.remove('on'); },1900);
+}
+/* ---------- builder controls ---------- */
+function seg(b){ [].forEach.call(b.parentNode.children,function(x){x.classList.remove('on')}); b.classList.add('on'); }
+function w(b){ [].forEach.call(b.parentNode.children,function(x){x.classList.remove('on')}); b.classList.add('on'); }
+function pick(b){
+  var group=b.parentNode;
+  if(group.hasAttribute('data-single')){ [].forEach.call(group.children,function(x){x.classList.remove('on')}); b.classList.add('on'); }
+  else b.classList.toggle('on');
+}
+function hOut(){
+  var v=+document.getElementById('hRange').value, ft=Math.floor(v/12), inch=v%12;
+  document.getElementById('hVal').textContent=ft+"'"+inch+'"';
+}
+/* ---------- weights ---------- */
+var W={looks:60,pers:25,goals:15};
+function weights(k,v){
+  v=+v; W[k]=v;
+  var other=Object.keys(W).filter(function(x){return x!==k});
+  var rest=100-v, sum=W[other[0]]+W[other[1]]||1;
+  W[other[0]]=Math.round(rest*W[other[0]]/sum);
+  W[other[1]]=rest-W[other[0]];
+  document.getElementById('pLooks').textContent=W.looks+'%';
+  document.getElementById('pPers').textContent=W.pers+'%';
+  document.getElementById('pGoals').textContent=W.goals+'%';
+  renderStack();
+}
+/* ---------- discover ---------- */
+var PEOPLE=[
+  {n:'Elena',a:33,c:'Scottsdale · 4 mi',img:'assets/portrait-1.jpg',score:94,looks:96,pers:91,goals:95,
+   line:'Architect. Sundays at the trailhead, not the brunch line.',tags:['Athletic','Defined jawline','Tailored','Has kids, done','Spiritual'],
+   why:['Height and build inside your must haves','Personality: warm, direct, low drama','Wants the same thing you do within a year']},
+  {n:'Marcus',a:35,c:'Phoenix · 9 mi',img:'assets/portrait-2.jpg',score:91,looks:93,pers:94,goals:84,
+   line:'Founder. Cooks better than he admits. Up at five.',tags:['Solid','Soft features','Minimal','No kids, open','Christian'],
+   why:['Face and style match your type closely','Personality scores higher than your floor','Goal gap: he is open, you are decided']},
+  {n:'Naomi',a:29,c:'Tempe · 11 mi',img:'assets/portrait-3.jpg',score:88,looks:90,pers:88,goals:86,
+   line:'Product designer. Ceramics on Thursdays, quiet Fridays.',tags:['Slender','High cheekbones','Elevated casual','No kids, none','Spiritual'],
+   why:['Build and features are a strong fit','Personality close to your ideal, slightly quieter','Distance still inside your radius']},
+  {n:'Camila',a:41,c:'Chandler · 17 mi',img:'assets/portrait-5.jpg',score:86,looks:88,pers:90,goals:79,
+   line:'Runs three restaurants. Wine, not cocktails. Early nights.',tags:['Curvy','Full lips','Tailored','Has kids, done','Catholic'],
+   why:['Style and features align well','Personality is a strong read','Goals differ on timeline, so she ranks below']}
+];
+var idx=0;
+function renderStack(){
+  var host=document.getElementById('stack');
+  var order=PEOPLE.slice(idx).concat(PEOPLE.slice(0,idx)).slice(0,3);
+  host.innerHTML='';
+  order.slice().reverse().forEach(function(p,i){
+    var depth=order.length-1-i;
+    var el=document.createElement('div');
+    el.className='card';
+    el.style.transform='translateY('+(depth*10)+'px) scale('+(1-depth*.035)+')';
+    el.style.opacity= depth>1? 0 : 1;
+    el.style.zIndex=10-depth;
+    var s=scoreFor(p);
+    el.innerHTML='<img src="'+p.img+'" alt="'+p.n+'"/>'
+      +'<div class="scrim"></div>'
+      +'<div class="score"><b>'+s+'</b><small>Match</small></div>'
+      +'<div class="card-body">'
+      +'<div class="card-name">'+p.n+'<span>'+p.a+'</span></div>'
+      +'<div class="card-meta"><span class="verified">&#10003; Verified</span><span>'+p.c+'</span></div>'
+      +'<p style="font-size:13px;color:var(--ivory-2);margin:9px 0 0;line-height:1.5">'+p.line+'</p>'
+      +'<div class="matchbars">'
+      +'<div class="mbar"><span>Looks</span><span class="track"><i style="width:'+p.looks+'%"></i></span><b>'+p.looks+'</b></div>'
+      +'<div class="mbar"><span>Personality</span><span class="track"><i style="width:'+p.pers+'%"></i></span><b>'+p.pers+'</b></div>'
+      +'<div class="mbar"><span>Goals</span><span class="track"><i style="width:'+p.goals+'%"></i></span><b>'+p.goals+'</b></div>'
+      +'</div></div>';
+    if(depth===0){ el.onclick=function(){ openMatch(p); }; }
+    host.appendChild(el);
+  });
+}
+function scoreFor(p){
+  return Math.round((p.looks*W.looks + p.pers*W.pers + p.goals*W.goals)/100);
+}
+function swipe(kind){
+  var p=PEOPLE[idx];
+  idx=(idx+1)%PEOPLE.length;
+  renderStack();
+  if(kind==='like') toast('Request sent to '+p.n);
+  else if(kind==='save') toast(p.n+' saved for later');
+  else toast('Passed');
+}
+function openMatch(p){
+  var s=scoreFor(p);
+  document.getElementById('matchDetail').innerHTML=
+    '<div style="display:flex;gap:16px;align-items:center;margin-top:4px">'
+    +'<img src="'+p.img+'" alt="'+p.n+'" style="width:96px;height:120px;object-fit:cover;border-radius:16px;border:1px solid var(--line)"/>'
+    +'<div><div class="kicker">'+s+'% match</div>'
+    +'<h2 class="display" style="margin-top:6px">'+p.n+', '+p.a+'</h2>'
+    +'<div style="font-size:12.5px;color:var(--muted);margin-top:6px">'+p.c+'</div></div></div>'
+    +'<div class="hair"></div>'
+    +'<div class="micro">Why you matched</div>'
+    +p.why.map(function(x){ return '<div style="display:flex;gap:10px;margin-top:11px;font-size:13.5px;color:var(--ivory-2);line-height:1.5"><span style="color:var(--bronze)">&#8212;</span><span>'+x+'</span></div>'; }).join('')
+    +'<div class="hair"></div>'
+    +'<div class="micro">Her specifics</div>'
+    +'<div class="chips" style="margin-top:10px">'+p.tags.map(function(t){return '<span class="pill">'+t+'</span>';}).join('')+'</div>'
+    +'<div class="block" style="margin-top:18px"><div class="block-top"><span class="label">Breakdown</span></div>'
+    +'<div class="matchbars">'
+    +'<div class="mbar"><span>Looks</span><span class="track"><i style="width:'+p.looks+'%"></i></span><b>'+p.looks+'</b></div>'
+    +'<div class="mbar"><span>Personality</span><span class="track"><i style="width:'+p.pers+'%"></i></span><b>'+p.pers+'</b></div>'
+    +'<div class="mbar"><span>Goals</span><span class="track"><i style="width:'+p.goals+'%"></i></span><b>'+p.goals+'</b></div>'
+    +'</div></div>';
+  go('s-match');
+}
+/* ---------- matches list ---------- */
+function renderMatches(){
+  var rows=PEOPLE.slice(0,3).map(function(p,i){
+    return '<div class="row" onclick="openMatch(PEOPLE['+i+'])">'
+      +'<img class="av" src="'+p.img+'" alt="'+p.n+'"/>'
+      +'<div class="row-main"><div class="n">'+p.n+' <span class="verified">&#10003;</span></div>'
+      +'<div class="m">'+(i===0?'Chemistry date finished. She replied.':(i===1?'You both saved each other.':'New match, say something first.'))+'</div></div>'
+      +'<div class="row-side">'+(i===0?'2h':(i===1?'1d':'3d'))+'<div style="margin-top:6px"><span class="dot"></span></div></div></div>';
+  }).join('');
+  document.getElementById('matchList').innerHTML=rows;
+  document.getElementById('waitList').innerHTML=
+    '<div class="row" onclick="go(\'s-discover\')"><img class="av" src="assets/portrait-5.jpg" alt="Camila"/>'
+    +'<div class="row-main"><div class="n">Camila</div><div class="m">Waiting for your request</div></div>'
+    +'<div class="row-side">86%</div></div>'
+    +'<div class="row" onclick="go(\'s-discover\')"><img class="av" src="assets/portrait-3.jpg" alt="Naomi"/>'
+    +'<div class="row-main"><div class="n">Naomi</div><div class="m">Viewed your built self</div></div>'
+    +'<div class="row-side">88%</div></div>';
+}
+/* ---------- chemistry lab ---------- */
+var LAB=[
+  '"You have one free Saturday and no obligations. What does the day actually look like?"',
+  '"Tell me the last thing you changed your mind about, and what did it."',
+  '"What does a good year look like for you, twelve months from now?"'
+];
+var labStep=0;
+function labRender(){
+  document.getElementById('labLine').textContent=LAB[labStep];
+  document.querySelector('#s-lab .kicker').textContent='Date '+(labStep+1)+' of 3';
+  var dots=document.querySelectorAll('#labDots i');
+  [].forEach.call(dots,function(d,i){ d.classList.toggle('on', i<=labStep); });
+}
+function labNext(){
+  if(labStep<2){ labStep++; labRender(); }
+  else { toast('Lab complete. Your ranking just got sharper.'); labStep=0; labRender(); go('s-matches'); }
+}
+function labRate(x){ toast(x+' recorded'); setTimeout(labNext,420); }
+/* ---------- boot ---------- */
+renderStack(); renderMatches(); labRender(); hOut();
+document.querySelectorAll('.screen').forEach(function(s){
+  if(s.id==='s-match'){ openMatch(PEOPLE[0]); }
+});
+go('s-welcome');
+</script>
+</body>
+</html>
